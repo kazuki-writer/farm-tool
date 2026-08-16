@@ -1,0 +1,597 @@
+/* ===== 基本設定 ===== */
+:root {
+  --green-dark: #2e6b34;
+  --green: #3f8f46;
+  --green-light: #e8f5e9;
+  --amber: #e8a33d;
+  --red: #d64545;
+  --text: #2b2b2b;
+  --text-light: #666;
+  --border: #d8d8d0;
+  --bg: #f6f7f2;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.5;
+  padding-bottom: 40px;
+  overflow-wrap: break-word;
+}
+
+/* ===== ヘッダー・ナビ ===== */
+.app-header {
+  background: var(--green-dark);
+  color: white;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.tab-nav {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--green);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 14px 6px;
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+  color: white;
+  border-bottom: 3px solid var(--amber);
+  background: rgba(255,255,255,0.08);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.tab-page {
+  display: none;
+}
+
+.tab-page.active {
+  display: block;
+}
+
+.section-title {
+  font-size: 1.15rem;
+  color: var(--green-dark);
+  border-left: 6px solid var(--green);
+  padding-left: 10px;
+  margin: 24px 0 12px;
+}
+
+.section-title:first-child {
+  margin-top: 4px;
+}
+
+/* ===== パネル・カード ===== */
+.panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.crop-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.crop-card h3 {
+  margin: 0 0 10px;
+  color: var(--green-dark);
+  font-size: 1.2rem;
+  border-bottom: 2px solid var(--green-light);
+  padding-bottom: 8px;
+}
+
+.crop-card .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.98rem;
+}
+
+.crop-card .row.total {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.profit-positive {
+  color: var(--green-dark);
+}
+
+.profit-negative {
+  color: var(--red);
+}
+
+/* ===== 在庫アラート ===== */
+.low-stock-box {
+  background: #fff4e5;
+  border: 1px solid var(--amber);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.low-stock-box.empty {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green-dark);
+}
+
+.low-stock-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px dashed #eecb95;
+}
+
+.low-stock-item:last-child {
+  border-bottom: none;
+}
+
+.low-stock-item .badge {
+  background: var(--red);
+  color: white;
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* ===== フォーム ===== */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-light);
+  gap: 6px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+input, select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+}
+
+input:focus, select:focus {
+  outline: 2px solid var(--green);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ===== ボタン ===== */
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary, .btn-secondary, .btn-danger, .btn-small {
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-primary:active {
+  background: var(--green-dark);
+}
+
+.btn-secondary {
+  background: #eee;
+  color: var(--text);
+}
+
+.btn-danger {
+  background: var(--red);
+  color: white;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 6px;
+}
+
+.qty-btn {
+  width: 40px;
+  height: 40px;
+  font-size: 1.3rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--green-dark);
+  font-weight: bold;
+}
+
+.qty-btn:active {
+  background: var(--green-light);
+}
+
+/* ===== 在庫一覧 ===== */
+.filter-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.filter-bar input {
+  flex: 2;
+  min-width: 160px;
+}
+
+.filter-bar select {
+  flex: 1;
+  min-width: 120px;
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inv-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--white);
+}
+
+.inv-item.low {
+  border: 2px solid var(--red);
+  background: #fdecec;
+  box-shadow: 0 0 0 1px rgba(214, 69, 69, 0.15);
+}
+
+.low-stock-banner {
+  background: var(--red);
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  text-align: center;
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin: -12px -14px 10px;
+  letter-spacing: 0.02em;
+}
+
+.inv-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.inv-item-name {
+  font-size: 1.05rem;
+  font-weight: bold;
+}
+
+.inv-item-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: white;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.tag-肥料 {
+  background: #6a994e;
+}
+
+.tag-農薬 {
+  background: #a3703b;
+}
+
+.tag-low {
+  background: var(--red);
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+}
+
+.low-stock-count {
+  display: inline-block;
+  color: var(--red);
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.inv-item-meta {
+  color: var(--text-light);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+.inv-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inv-item-qty .qty-value {
+  min-width: 70px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.inv-item-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.empty-msg {
+  color: var(--text-light);
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===== 作物収支 ===== */
+.crop-detail {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.crop-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.crop-detail-header h3 {
+  margin: 0;
+  color: var(--green-dark);
+}
+
+.crop-subtitle {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--text-light);
+  margin: 14px 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.crop-result {
+  background: var(--green-light);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 12px;
+}
+
+.crop-result .row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+}
+
+.crop-result .row.final {
+  font-weight: bold;
+  font-size: 1.15rem;
+  border-top: 1px solid #c3ddc4;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+
+.app-footer {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 0.85rem;
+  padding: 20px;
+}
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .app-header {
+    padding: 14px 12px;
+  }
+
+  .app-header h1 {
+    font-size: 1.15rem;
+  }
+
+  .tab-nav {
+    flex-wrap: nowrap;
+  }
+
+  .tab-btn {
+    font-size: 0.82rem;
+    padding: 12px 4px;
+    min-height: 46px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  /* フォーム項目を1列表示に */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+
+  /* 検索・絞り込みを縦積みにしてはみ出しを防止 */
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .filter-bar input,
+  .filter-bar select {
+    width: 100%;
+    min-width: 0;
+    flex: none;
+  }
+
+  /* ダッシュボードのカードを縦並びに */
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* ボタンを指で押しやすいサイズに */
+  .btn-primary, .btn-secondary, .btn-danger, .btn-small {
+    min-height: 44px;
+    padding: 12px 16px;
+  }
+
+  .btn-small {
+    min-height: 40px;
+    padding: 10px 14px;
+  }
+
+  /* 在庫の＋／－ボタンを押しやすく */
+  .qty-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+
+  .inv-item-qty {
+    justify-content: center;
+  }
+
+  .inv-item-qty .qty-value {
+    font-size: 1.15rem;
+    min-width: 90px;
+  }
+
+  .inv-item-actions {
+    flex-direction: column;
+  }
+
+  .inv-item-actions button {
+    width: 100%;
+  }
+
+  /* 在庫少警告をスマホでも目立たせる */
+  .low-stock-banner {
+    font-size: 1.05rem;
+    padding: 10px;
+  }
+
+  .low-stock-item {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .low-stock-item .badge {
+    font-size: 0.85rem;
+    padding: 3px 10px;
+  }
+
+  /* 作物収支カードの見出しがはみ出さないように */
+  .crop-detail-header {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .crop-detail-header h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .inv-item-top {
+    flex-wrap: wrap;
+  }
+}

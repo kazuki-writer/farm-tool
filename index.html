@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>農家の経営ノート</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <h1>🌾 農家の経営ノート</h1>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="dashboard">📊 ダッシュボード</button>
+  <button class="tab-btn" data-tab="inventory">🧴 在庫管理</button>
+  <button class="tab-btn" data-tab="crops">🌱 作物収支</button>
+</nav>
+
+<main>
+
+  <!-- ==================== ダッシュボード ==================== -->
+  <section id="dashboard" class="tab-page active">
+
+    <h2 class="section-title">在庫アラート</h2>
+    <div id="lowStockAlert" class="low-stock-box"></div>
+
+    <h2 class="section-title">作物ごとの収支</h2>
+    <div id="cropSummaryCards" class="card-grid"></div>
+
+  </section>
+
+  <!-- ==================== 在庫管理 ==================== -->
+  <section id="inventory" class="tab-page">
+
+    <div class="panel">
+      <h2 class="section-title" id="invFormTitle">新規登録</h2>
+      <form id="invForm" class="form-grid">
+        <input type="hidden" id="invId">
+
+        <label>商品名
+          <input type="text" id="invName" required placeholder="例：化成肥料8-8-8">
+        </label>
+
+        <label>分類
+          <select id="invCategory" required>
+            <option value="肥料">肥料</option>
+            <option value="農薬">農薬</option>
+          </select>
+        </label>
+
+        <label>現在の在庫数
+          <input type="number" id="invQuantity" step="0.1" inputmode="decimal" required placeholder="例：10">
+        </label>
+
+        <label>単位
+          <select id="invUnit" required>
+            <option value="袋">袋</option>
+            <option value="本">本</option>
+            <option value="箱">箱</option>
+            <option value="kg">kg</option>
+            <option value="L">L</option>
+          </select>
+        </label>
+
+        <label>購入単価（円）
+          <input type="number" id="invUnitPrice" step="1" inputmode="numeric" placeholder="例：2500">
+        </label>
+
+        <label>購入日
+          <input type="date" id="invPurchaseDate">
+        </label>
+
+        <label>在庫が少ないと警告する数
+          <input type="number" id="invMinStock" step="0.1" inputmode="decimal" placeholder="例：3">
+        </label>
+
+        <label class="full-width">メモ
+          <input type="text" id="invMemo" placeholder="例：JAで購入">
+        </label>
+
+        <div class="form-actions full-width">
+          <button type="submit" class="btn-primary">保存する</button>
+          <button type="button" id="invCancelEdit" class="btn-secondary" style="display:none;">編集をやめる</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2 class="section-title">在庫一覧</h2>
+
+      <div class="filter-bar">
+        <input type="text" id="invSearch" placeholder="🔍 商品名で検索">
+        <select id="invFilterCategory">
+          <option value="all">すべて</option>
+          <option value="肥料">肥料のみ</option>
+          <option value="農薬">農薬のみ</option>
+        </select>
+      </div>
+
+      <div id="inventoryList" class="item-list"></div>
+    </div>
+
+  </section>
+
+  <!-- ==================== 作物収支 ==================== -->
+  <section id="crops" class="tab-page">
+
+    <div class="panel">
+      <h2 class="section-title">作物を追加</h2>
+      <form id="cropAddForm" class="form-grid">
+        <label class="full-width">作物名
+          <input type="text" id="cropName" required placeholder="例：トマト">
+        </label>
+        <div class="form-actions full-width">
+          <button type="submit" class="btn-primary">追加する</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="cropList"></div>
+
+  </section>
+
+</main>
+
+<footer class="app-footer">
+  <p>入力したデータはこの端末のブラウザに自動保存されます</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
